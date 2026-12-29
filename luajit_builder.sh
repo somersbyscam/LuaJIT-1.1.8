@@ -17,5 +17,4 @@ make -C src luajit.exe \
   MYLIBS=
 
 mkdir -p dist
-cp src/lua51.dll src/luajit.exe COPYRIGHT dist/
-cp -r jit dist/
+cp src/lua51.dll dist/
