@@ -1,19 +1,22 @@
 name: Build LuaJIT
 
 on:
-  push:
-    branches: [builder]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: luajit
       - name: Install MinGW
         run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686
       - name: Build
-        run: bash luajit_builder.sh
-      - uses: actions/upload-artifact@v4
+        run: cp luajit_builder.sh luajit/ && bash luajit/luajit_builder.sh
+      - uses: actions/upload-artifact@v7
         with:
           name: luajit-1.1.8-win32
-          path: dist/
+          path: luajit/dist/
